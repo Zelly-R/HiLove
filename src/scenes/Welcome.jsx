@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import Ambience from '../components/Ambience';
 import Button from '../components/Button';
-import { RoseField } from '../components/Rose';
+import { FlowerField } from '../components/Flower';
 
 export default function Welcome({ onNext }) {
   return (
@@ -19,8 +19,8 @@ export default function Welcome({ onNext }) {
 
       <Ambience tone="night" petals={24} fireflies={18} hearts={8} />
 
-      <RoseField count={9} minH={120} maxH={250} minSize={62} maxSize={104} seed={3} className="z-[6] h-[280px]" />
-      <RoseField count={12} minH={46} maxH={96} minSize={44} maxSize={68} seed={9} className="z-[8] h-[110px]" />
+      <FlowerField count={9} minH={120} maxH={250} minSize={62} maxSize={104} seed={3} className="z-[6] h-[280px]" />
+      <FlowerField count={12} minH={46} maxH={96} minSize={44} maxSize={68} seed={9} className="z-[8] h-[110px]" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] h-16 bg-gradient-to-t from-[#1b0a10] to-transparent"
@@ -33,7 +33,7 @@ export default function Welcome({ onNext }) {
           transition={{ duration: 1.2, delay: 0.2 }}
           className="mb-8 flex items-center gap-2 font-display text-sm uppercase tracking-[0.35em] text-gold sm:text-base"
         >
-          <Sparkles size={16} /> A Little Garden of Love 🌹 <Sparkles size={16} />
+          <Sparkles size={16} /> Para sayo lalab ko <Sparkles size={16} />
         </motion.p>
 
         <motion.h1
@@ -42,7 +42,7 @@ export default function Welcome({ onNext }) {
           transition={{ duration: 1.6, delay: 0.5, ease: 'easeOut' }}
           className="text-glow font-display text-[2.6rem] font-medium italic leading-[1.1] text-cream sm:text-6xl md:text-7xl"
         >
-          For the girl who makes my world more <span className="text-[#f4a3b5]">beautiful.</span>
+          For <span className="text-[#f4a3b5]">Krista Collin Nicolas</span>
         </motion.h1>
 
         <motion.p
@@ -51,7 +51,7 @@ export default function Welcome({ onNext }) {
           transition={{ duration: 1.6, delay: 1.4 }}
           className="mt-6 font-hand text-[1.7rem] text-blush sm:text-4xl"
         >
-          I made something little and special for you, my love.
+          I hope makabawi ako kahit papaano, click mo na
         </motion.p>
 
         <motion.div
@@ -60,7 +60,7 @@ export default function Welcome({ onNext }) {
           transition={{ duration: 1.2, delay: 2.1 }}
           className="mt-10"
         >
-          <Button onClick={onNext}>Enter My Little Garden</Button>
+          <Button onClick={onNext}>Love me</Button>
         </motion.div>
       </div>
     </section>

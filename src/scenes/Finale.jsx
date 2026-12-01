@@ -3,13 +3,16 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Ambience from '../components/Ambience';
 import Button from '../components/Button';
 import Cat from '../components/Cat';
-import { RoseField } from '../components/Rose';
+import Milestone from '../components/Milestone';
+import { FlowerField } from '../components/Flower';
 
-const EMOJI = ['💋', '❤️', '💗', '💖', '🌹', '💕', '💋'];
+const EMOJI = ['💋', '❤️', '💗', '💋'];
+const BIG_EVERY = 20; // 20 taps = 20,000 kisses
 const rand = (a, b) => a + Math.random() * (b - a);
 
+let burstCounter = 0;
 function makeBurst(x, y) {
-  const stamp = Date.now();
+  const stamp = ++burstCounter;
   return Array.from({ length: 38 }, (_, i) => {
     const a = Math.random() * Math.PI * 2;
     const d = rand(90, 270);
@@ -68,17 +71,27 @@ function GlowingHeart({ kisses }) {
 export default function Finale({ onReplay }) {
   const [kisses, setKisses] = useState(0);
   const [particles, setParticles] = useState([]);
+  const [milestone, setMilestone] = useState(false);
   const btn = useRef(null);
 
   const send = () => {
     const r = btn.current?.getBoundingClientRect();
     const x = r ? r.left + r.width / 2 : window.innerWidth / 2;
     const y = r ? r.top + r.height / 2 : window.innerHeight / 2;
-    const burst = makeBurst(x, y);
+    const next = kisses + 1;
+    const hit = next % BIG_EVERY === 0;
+
+    // a milestone gets two extra bursts from the sides of the screen
+    const burst = [
+      ...makeBurst(x, y),
+      ...(hit ? [...makeBurst(window.innerWidth * 0.2, y), ...makeBurst(window.innerWidth * 0.8, y)] : []),
+    ];
     const ids = new Set(burst.map((p) => p.id));
     setParticles((p) => [...p, ...burst]);
-    setKisses((k) => k + 1);
+    setKisses(next);
     setTimeout(() => setParticles((p) => p.filter((q) => !ids.has(q.id))), 4200);
+
+    if (hit) setMilestone(true);
   };
 
   return (
@@ -109,7 +122,7 @@ export default function Finale({ onReplay }) {
           transition={{ duration: 1.4, delay: 1.4 }}
           className="mt-5 font-hand text-4xl text-[#f9cfd6] sm:text-5xl"
         >
-          I love you, always. ❤️
+          I love you more, always
         </motion.p>
 
         <motion.div
@@ -124,7 +137,7 @@ export default function Finale({ onReplay }) {
           <div className="h-7 font-hand text-2xl text-gold">
             {kisses > 0 && (
               <motion.span key={kisses} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-                {(kisses * 1000).toLocaleString()} kisses sent{kisses > 1 ? '... and counting 💕' : ' 💕'}
+                {(kisses * 1000).toLocaleString()} kisses sent{kisses > 1 ? '... and counting' : ''}
               </motion.span>
             )}
           </div>
@@ -133,7 +146,7 @@ export default function Finale({ onReplay }) {
 
       {/* rose field with the two cats sitting together */}
       <div className="relative z-10 mt-6 h-[300px] w-full sm:h-[330px]">
-        <RoseField count={10} minH={150} maxH={290} minSize={60} maxSize={100} seed={21} className="h-full" />
+        <FlowerField count={10} minH={150} maxH={290} minSize={60} maxSize={100} seed={21} className="h-full" />
         <div className="absolute inset-x-0 bottom-3 z-20 flex items-end justify-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -152,17 +165,31 @@ export default function Finale({ onReplay }) {
             <Cat variant="calico" className="h-auto w-full" />
           </motion.div>
         </div>
-        <RoseField count={14} minH={34} maxH={70} minSize={40} maxSize={60} seed={33} className="z-30 h-[90px]" />
+        <FlowerField count={14} minH={34} maxH={70} minSize={40} maxSize={60} seed={33} className="z-30 h-[90px]" />
 
         <div className="absolute inset-x-0 bottom-2 z-40 flex justify-center">
           <Button variant="ghost" onClick={onReplay} className="!px-5 !py-1.5 !text-base">
-            Read the letter again 💌
+            Read the letter again
           </Button>
         </div>
       </div>
 
+      {/* every 20,000 kisses: the big reveal */}
+      <AnimatePresence>
+        {milestone && (
+          <Milestone
+            key="milestone"
+            onClose={() => setMilestone(false)}
+            onReplay={() => {
+              setMilestone(false);
+              onReplay();
+            }}
+          />
+        )}
+      </AnimatePresence>
+
       {/* kiss + petal burst */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 overflow-clip">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70] overflow-clip">
         <AnimatePresence>
           {particles.map((p) => (
             <motion.span

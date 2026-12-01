@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import { Rose } from './Rose';
+import { Flower } from './Flower';
 
 const CREAM = '#f3e6cb';
 const GOLD = '#d8b66a';
@@ -118,10 +118,10 @@ export default function Envelope({ onOpened }) {
           {/* painted flowers on the corners */}
           <Leaves className="absolute -bottom-1 -left-2 w-[34%]" />
           <Leaves className="absolute -bottom-1 -right-2 w-[34%]" flip={-1} />
-          <Rose size={92} palette="red" className="absolute -bottom-3 left-[2%] w-[27%]" style={{ height: 'auto' }} />
-          <Rose size={74} palette="pink" className="absolute -bottom-3 left-[22%] w-[19%]" style={{ height: 'auto' }} />
-          <Rose size={92} palette="blush" className="absolute -bottom-3 right-[2%] w-[27%]" style={{ height: 'auto' }} />
-          <Rose size={74} palette="red" className="absolute -bottom-2 right-[22%] w-[18%]" style={{ height: 'auto' }} />
+          <Flower size={92} palette="coral" className="absolute -bottom-3 left-[2%] w-[27%]" style={{ height: 'auto' }} />
+          <Flower size={74} palette="lavender" className="absolute -bottom-3 left-[22%] w-[19%]" style={{ height: 'auto' }} />
+          <Flower size={92} palette="yellow" className="absolute -bottom-3 right-[2%] w-[27%]" style={{ height: 'auto' }} />
+          <Flower size={74} palette="coral" className="absolute -bottom-2 right-[22%] w-[18%]" style={{ height: 'auto' }} />
         </div>
 
         {/* flap */}

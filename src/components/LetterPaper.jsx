@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Rose } from './Rose';
+import { Flower } from './Flower';
 import { LETTER } from '../data/letter';
 
 const style = {
@@ -85,8 +85,8 @@ export default function LetterPaper({ children }) {
             aria-live="polite"
           >
             <div className="pointer-events-none absolute inset-2 rounded-[3px] border border-gold/50" />
-            <Rose size={70} palette="pink" className="pointer-events-none absolute -right-3 -top-4 rotate-12 opacity-90" />
-            <Rose size={46} palette="red" className="pointer-events-none absolute -left-3 -top-3 -rotate-12 opacity-90" />
+            <Flower size={70} palette="lavender" className="pointer-events-none absolute -right-3 -top-4 rotate-12 opacity-90" />
+            <Flower size={46} palette="coral" className="pointer-events-none absolute -left-3 -top-3 -rotate-12 opacity-90" />
 
             <div className="paper-scroll flex max-h-[62svh] min-h-[24rem] flex-col justify-center overflow-y-auto px-8 pb-14 pt-14 sm:min-h-[26rem] sm:px-14">
               {page.map((b, i) => (

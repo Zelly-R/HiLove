@@ -4,7 +4,7 @@ import Ambience from '../components/Ambience';
 import Button from '../components/Button';
 import Envelope from '../components/Envelope';
 import LetterPaper from '../components/LetterPaper';
-import { RoseField } from '../components/Rose';
+import { FlowerField } from '../components/Flower';
 
 export default function Letter({ onNext }) {
   const [opened, setOpened] = useState(false);
@@ -20,8 +20,8 @@ export default function Letter({ onNext }) {
 
       <Ambience tone="night" petals={opened ? 12 : 16} fireflies={14} hearts={opened ? 16 : 6} />
 
-      <RoseField count={2} minH={120} maxH={230} minSize={64} maxSize={96} seed={11} className="left-0 right-auto z-[6] h-[240px] w-[24%]" />
-      <RoseField count={2} minH={120} maxH={230} minSize={64} maxSize={96} seed={17} className="left-auto right-0 z-[6] h-[240px] w-[24%]" />
+      <FlowerField count={2} minH={120} maxH={230} minSize={64} maxSize={96} seed={11} className="left-0 right-auto z-[6] h-[240px] w-[24%]" />
+      <FlowerField count={2} minH={120} maxH={230} minSize={64} maxSize={96} seed={17} className="left-auto right-0 z-[6] h-[240px] w-[24%]" />
 
       <div className="relative z-10 flex w-full flex-col items-center">
         <AnimatePresence mode="wait">
@@ -38,7 +38,7 @@ export default function Letter({ onNext }) {
             </motion.div>
           ) : (
             <LetterPaper key="letter">
-              <Button onClick={onNext}>One last little surprise 🌹</Button>
+              <Button onClick={onNext}>One last little surprise</Button>
             </LetterPaper>
           )}
         </AnimatePresence>

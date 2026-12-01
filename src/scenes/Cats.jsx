@@ -4,13 +4,13 @@ import { PawPrint } from 'lucide-react';
 import Ambience from '../components/Ambience';
 import Button from '../components/Button';
 import Cat from '../components/Cat';
-import { RoseField } from '../components/Rose';
+import { FlowerField } from '../components/Flower';
 
 const CATS = [
   {
     id: 'black',
     label: 'Say hello to the black cat',
-    message: 'Hi! I might look serious, but I know how much Daddy loves you.',
+    message: 'Hi! I might look serious, but I know how much Mama loves you.',
   },
   {
     id: 'calico',
@@ -57,7 +57,7 @@ export default function Cats({ onNext }) {
       </div>
 
       <Ambience tone="day" petals={14} fireflies={10} hearts={6} />
-      <RoseField count={8} minH={70} maxH={150} minSize={50} maxSize={80} seed={5} className="z-[6] h-[190px]" />
+      <FlowerField count={8} minH={70} maxH={150} minSize={50} maxSize={80} seed={5} className="z-[6] h-[190px]" />
 
       <div className="relative z-10 flex w-full max-w-3xl flex-col items-center">
         <motion.h2
@@ -120,7 +120,7 @@ export default function Cats({ onNext }) {
         </motion.p>
 
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 1 }} className="mt-8">
-          <Button onClick={onNext}>Follow the glow 💌</Button>
+          <Button onClick={onNext}>Follow the glow</Button>
         </motion.div>
       </div>
     </section>
