@@ -4,4 +4,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // relative asset paths so the built site works from any folder (GitHub Pages serves it at /HiLove/)
+  base: './',
 })
